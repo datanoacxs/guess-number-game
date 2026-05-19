@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess the Number Pro 🎯</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 50px;
+    }
+
+    .box {
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 15px;
+      display: inline-block;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+
+    input {
+      padding: 10px;
+      width: 80px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 10px 5px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #667eea;
+      color: white;
+    }
+
+    #message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>🎮 Guess the Number</h2>
+  <p>Guess from <b>1 to 100</b></p>
+
+  <input type="number" id="guess" />
+  <br>
+
+  <button onclick="checkGuess()">Guess</button>
+  <button onclick="restartGame()">Restart</button>
+
+  <p id="message"></p>
+
+  <hr>
+
+  <p>📊 Attempts: <span id="attempts">0</span></p>
+  <p>❤️ Lives: <span id="lives">5</span></p>
+  <p>📏 Range: <span id="range">1 - 100</span></p>
+</div>
+
+<script>
+  let secretNumber;
+  let attempts;
+  let lives;
+  let min;
+  let max;
+
+  function startGame() {
+    secretNumber = Math.floor(Math.random() * 100) + 1;
+    attempts = 0;
+    lives = 5;
+    min = 1;
+    max = 100;
+
+    document.getElementById("attempts").innerText = attempts;
+    document.getElementById("lives").innerText = lives;
+    document.getElementById("range").innerText = min + " - " + max;
+    document.getElementById("message").innerText = "";
+  }
+
+  function checkGuess() {
+    let guess = Number(document.getElementById("guess").value);
+    let message = document.getElementById("message");
+
+    if (!guess || guess < 1 || guess > 100) {
+      message.innerText = "⚠️ Enter a number 1–100";
+      return;
+    }
+
+    attempts++;
+    lives--;
+
+    document.getElementById("attempts").innerText = attempts;
+    document.getElementById("lives").innerText = lives;
+
+    if (guess === secretNumber) {
+      message.innerText = "🎉 Correct! You win!";
+      return;
+    }
+
+    if (guess > secretNumber) {
+      message.innerText = "📉 Too high!";
+      max = guess - 1;
+    } else {
+      message.innerText = "📈 Too low!";
+      min = guess + 1;
+    }
+
+    document.getElementById("range").innerText = min + " - " + max;
+
+    if (lives === 0) {
+      message.innerText = "💀 Game Over! Number was " + secretNumber;
+    }
+  }
+
+  function restartGame() {
+    startGame();
+  }
+
+  startGame();
+</script>
+
+</body>
+</html>
